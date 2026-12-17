@@ -36,9 +36,16 @@ runs:
       env:
         ISSUE_URL: ${{ env.ISSUE_URL }}
         HAS_OUTDATED_PODS: ${{ env.HAS_OUTDATED_PODS }}
+        NOTIFIER_POD_NAMES: ${{ inputs.outdated-pod-names }}
+        NOTIFIER_DIRECTORY: ${{ inputs.directory }}
+        NOTIFIER_TITLE: ${{ inputs.title }}
+        NOTIFIER_ASSIGNEE: ${{ inputs.assignee }}
+        NOTIFIER_BODY: ${{ inputs.body }}
+        NOTIFIER_LABELS: ${{ inputs.labels }}
+        NOTIFIER_COLOR: ${{ inputs.color }}
       run: |
         chmod 0755 ${{ github.action_path }}/scripts/multiple_outdatedpod.sh
-        source "${{ github.action_path }}/scripts/multiple_outdatedpod.sh" "${{ inputs.outdated-pod-names }}" "${{ inputs.directory }}" "${{ inputs.title }}" "${{ inputs.assignee }}" "${{ inputs.body }}" "${{ inputs.labels }}" "${{ inputs.color }}"
+        source "${{ github.action_path }}/scripts/multiple_outdatedpod.sh" "$NOTIFIER_POD_NAMES" "$NOTIFIER_DIRECTORY" "$NOTIFIER_TITLE" "$NOTIFIER_ASSIGNEE" "$NOTIFIER_BODY" "$NOTIFIER_LABELS" "$NOTIFIER_COLOR"
       
         echo "issue_url=$ISSUE_URL" >> $GITHUB_OUTPUT
         echo "booleanValue=$HAS_OUTDATED_PODS" >> $GITHUB_OUTPUT
